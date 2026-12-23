@@ -1,3 +1,9 @@
+## 1.0.8
+
+- Made the web implementation WebAssembly (WASM) compatible by replacing the `dart.library.html` conditional import with `dart.library.js_interop`.
+- **Breaking (tooling):** Minimum versions raised to Dart 3.11 / Flutter 3.41. The iOS and macOS `Package.swift` files depend on the `FlutterFramework` package, which Flutter only generates from 3.41, as required by the official Swift Package Manager guide. Apps on older Flutter versions keep resolving 1.0.7.
+- No public Dart API changes.
+
 ## 1.0.7
 
 - Added official Swift Package Manager (SPM) support for iOS and macOS.
