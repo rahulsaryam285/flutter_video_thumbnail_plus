@@ -11,15 +11,16 @@ class MethodChannelFlutterVideoThumbnailPlus
   final methodChannel = const MethodChannel('flutter_video_thumbnail_plus');
 
   @override
-  Future<String?> thumbnailFile(
-      {required String video,
-      Map<String, String>? headers,
-      String? thumbnailPath,
-      ImageFormat imageFormat = ImageFormat.png,
-      int maxHeight = 0,
-      int maxWidth = 0,
-      int timeMs = 0,
-      int quality = 10}) async {
+  Future<String?> thumbnailFile({
+    required String video,
+    Map<String, String>? headers,
+    String? thumbnailPath,
+    ImageFormat imageFormat = ImageFormat.png,
+    int maxHeight = 0,
+    int maxWidth = 0,
+    int timeMs = 0,
+    int quality = 10,
+  }) async {
     if (video.isEmpty) return null;
     final reqMap = <String, dynamic>{
       'video': video,
@@ -29,7 +30,7 @@ class MethodChannelFlutterVideoThumbnailPlus
       'maxh': maxHeight,
       'maxw': maxWidth,
       'timeMs': timeMs,
-      'quality': quality
+      'quality': quality,
     };
     return await methodChannel.invokeMethod('file', reqMap);
   }

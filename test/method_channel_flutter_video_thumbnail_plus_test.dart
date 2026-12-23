@@ -16,12 +16,12 @@ void main() {
     lastMethodCall = null;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (methodCall) async {
-      lastMethodCall = methodCall;
-      if (methodCall.method == 'file') {
-        return '/tmp/thumb.png';
-      }
-      return Uint8List.fromList(<int>[1, 2, 3]);
-    });
+          lastMethodCall = methodCall;
+          if (methodCall.method == 'file') {
+            return '/tmp/thumb.png';
+          }
+          return Uint8List.fromList(<int>[1, 2, 3]);
+        });
   });
 
   tearDown(() {

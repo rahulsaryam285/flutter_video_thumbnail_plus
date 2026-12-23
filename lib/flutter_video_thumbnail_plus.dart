@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_video_thumbnail_plus/enum.dart';
 import 'package:flutter_video_thumbnail_plus/flutter_video_thumbnail_plus_mobile_platform.dart'
-    if (dart.library.html) 'package:flutter_video_thumbnail_plus/flutter_video_thumbnail_plus_web.dart'
+    if (dart.library.js_interop) 'package:flutter_video_thumbnail_plus/flutter_video_thumbnail_plus_web.dart'
     as platform;
 import 'package:flutter_video_thumbnail_plus/flutter_video_thumbnail_plus_platform_interface.dart';
 
@@ -49,17 +49,16 @@ class FlutterVideoThumbnailPlus {
     int maxWidth = 0,
     int timeMs = 0,
     int quality = 10,
-  }) async =>
-      await _instance.thumbnailFile(
-        video: video,
-        thumbnailPath: thumbnailPath,
-        headers: headers,
-        imageFormat: imageFormat,
-        maxHeight: maxHeight,
-        maxWidth: maxWidth,
-        quality: quality,
-        timeMs: timeMs,
-      );
+  }) async => await _instance.thumbnailFile(
+    video: video,
+    thumbnailPath: thumbnailPath,
+    headers: headers,
+    imageFormat: imageFormat,
+    maxHeight: maxHeight,
+    maxWidth: maxWidth,
+    quality: quality,
+    timeMs: timeMs,
+  );
 
   /// Generates a thumbnail from a video file and returns the thumbnail data as a `Uint8List`.
   ///
@@ -80,16 +79,15 @@ class FlutterVideoThumbnailPlus {
     int maxWidth = 0,
     int timeMs = 0,
     int quality = 10,
-  }) async =>
-      await _instance.thumbnailData(
-        video: video,
-        headers: headers,
-        imageFormat: imageFormat,
-        maxHeight: maxHeight,
-        maxWidth: maxWidth,
-        quality: quality,
-        timeMs: timeMs,
-      );
+  }) async => await _instance.thumbnailData(
+    video: video,
+    headers: headers,
+    imageFormat: imageFormat,
+    maxHeight: maxHeight,
+    maxWidth: maxWidth,
+    quality: quality,
+    timeMs: timeMs,
+  );
 
   /// Generates a thumbnail from a video byte array and returns the thumbnail data as a `Uint8List`.
   ///
@@ -102,9 +100,8 @@ class FlutterVideoThumbnailPlus {
   static Future<Uint8List?> thumbnailDataWeb({
     required Uint8List videoBytes,
     num quality = 100,
-  }) async =>
-      await platform.FlutterVideoThumbnailPlusWeb().thumbnailDataWeb(
-        videoBytes: videoBytes,
-        quality: quality,
-      );
+  }) async => await platform.FlutterVideoThumbnailPlusWeb().thumbnailDataWeb(
+    videoBytes: videoBytes,
+    quality: quality,
+  );
 }

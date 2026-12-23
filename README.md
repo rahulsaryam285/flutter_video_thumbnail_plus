@@ -40,6 +40,8 @@ Added official Swift Package Manager support for iOS and macOS while retaining C
 
 Flutter apps can use either dependency manager. No Dart API changes are required when upgrading.
 
+Requires Flutter 3.41 or later (Dart 3.11 or later). Apps on older Flutter versions can continue to use `flutter_video_thumbnail_plus: 1.0.7`.
+
 ### Windows notes
 
 - Uses a native MethodChannel implementation, same API contract as Android/iOS/macOS.
@@ -55,7 +57,7 @@ Add the following dependency to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  flutter_video_thumbnail_plus: ^1.0.7
+  flutter_video_thumbnail_plus: ^1.0.8
 ```
 
 Then, run `flutter pub get` to install the plugin.
